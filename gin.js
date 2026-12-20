@@ -5,10 +5,11 @@
 //
 // Cards are the numbers 0–51: suit = ⌊card / 13⌋, rank = card % 13 + 1 (ace low).
 
+import { t } from './i18n.js';
+
 export const SUITS = ['♠', '♥', '♣', '♦'];
-export const SUIT_NAMES = ['spades', 'hearts', 'clubs', 'diamonds'];
 const RANK_LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const RANK_NAMES = ['', 'ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
+const RANK_IDS = { 1: 'ace', 11: 'jack', 12: 'queen', 13: 'king' };   // the ranks whose names are words
 
 export const GIN_BONUS = 25;
 export const GAME_BONUS = 100;
@@ -25,7 +26,13 @@ export const suit = (card) => Math.floor(card / 13);
 export const value = (card) => Math.min(rank(card), 10);
 export const rankLabel = (card) => RANK_LABELS[rank(card)];
 export const label = (card) => `${rankLabel(card)}${SUITS[suit(card)]}`;
-export const cardName = (card) => `${RANK_NAMES[rank(card)]} of ${SUIT_NAMES[suit(card)]}`;
+/** "queen of hearts", in the page's language. */
+export function cardName(card) {
+  const id = RANK_IDS[rank(card)];
+  const rankName = id ? t(`rank.${id}`) : rank(card);
+  const suitName = t(`suit.${suit(card)}`);
+  return t('card', { rank: rankName, suit: suitName });
+}
 export const points = (cards) => cards.reduce((sum, card) => sum + value(card), 0);
 export const isCard = (card) => Number.isInteger(card) && card >= 0 && card < 52;
 

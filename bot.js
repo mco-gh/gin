@@ -7,12 +7,12 @@ import * as Gin from './gin.js';
 
 export const LEVELS = {
   // Grabs any pile card that makes a meld, and often throws the wrong card.
-  easy: { name: 'Easy', slip: 0.35, pile: 'melds' },
+  easy: { slip: 0.35, pile: 'melds' },
   // Keeps its deadwood low, only takes from the pile when it pays, and now and then slips.
-  medium: { name: 'Medium', slip: 0.12, pile: 'smart' },
+  medium: { slip: 0.12, pile: 'smart' },
   // Never slips, and holds on to cards that could still make melds, counting only
   // the cards that haven't turned up yet.
-  hard: { name: 'Hard', slip: 0, pile: 'smart', potential: 1, live: true },
+  hard: { slip: 0, pile: 'smart', potential: 1, live: true },
 };
 
 /** Same shape as openLink() in net.js. */

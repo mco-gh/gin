@@ -454,8 +454,8 @@ a.icon-btn { color: inherit; }
 .side-title { font-size: 1rem; font-weight: 800; }
 .side-title span { font-weight: 600; color: var(--ink-soft); font-size: .85rem; }
 .scores { display: grid; gap: .5rem; }
-.bars { display: grid; gap: .35rem; }
-.bar { display: grid; grid-template-columns: 2.6rem 1fr 2.4rem; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 700; }
+.bars { display: grid; grid-template-columns: minmax(2.6rem, auto) 1fr 2.4rem; gap: .35rem .5rem; }
+.bar { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 700; }
 .bar b { text-align: end; font-variant-numeric: tabular-nums; }
 .track { block-size: .7rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .track i { display: block; block-size: 100%; inline-size: 0; border-radius: inherit; transition: inline-size .6s cubic-bezier(.3, .7, .3, 1); }
@@ -617,3 +617,11 @@ body:has(#lobby[hidden]) .copyright { display: none; }
 .vs-bot { display: grid; gap: .6rem; }
 /* No camera, microphone or chat with the computer. */
 body[data-vs="bot"] :is(.videos, .media-row, .chat) { display: none; }
+
+/* ---- Language ---- */
+/* Set by index.html until i18n.js has put the page into the reader's language. If it never
+   does, show the English after all. */
+.translating body { visibility: hidden; animation: reveal 0s 2s forwards; }
+@keyframes reveal { to { visibility: visible; } }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.lang-row select { min-block-size: 44px; padding: 0 0.7rem; border: 1px solid light-dark(#8b8798, #7b7690); border-radius: 12px; background: light-dark(#fff, #25222f); color: light-dark(#222, #f3f1f8); font: inherit; font-weight: 500; }

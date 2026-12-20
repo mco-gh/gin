@@ -1,6 +1,7 @@
 // Draws the card table. Every one of the 52 cards is its own element, placed by
 // CSS variables on a 1000-unit-wide grid, so moving a card anywhere (stock to
 // hand, hand to pile) is just a change of position and CSS animates the trip.
+import { t } from './i18n.js';
 import { SUITS, rank, suit, rankLabel, cardName, label } from './gin.js';
 
 const W = 1000;
@@ -21,7 +22,7 @@ export class Table {
     root.classList.add('table-felt');
     root.innerHTML = `
       <div class="spot stock-spot" aria-hidden="true"></div>
-      <div class="spot pile-spot" aria-hidden="true"><span>Discard</span></div>
+      <div class="spot pile-spot" aria-hidden="true"><span data-i18n="pile.spot">${t('pile.spot')}</span></div>
       <div class="cards"></div>`;
     this.layer = root.querySelector('.cards');
     this.cards = new Map();
@@ -117,17 +118,18 @@ export class Table {
       const top = k === hand.stock.length - 1;
       place.set(card, {
         x: stockX - lift * 0.8, y: centerY - lift * 1.1, r: 0, z: 1 + k, up: false,
-        can: top && view.canDraw?.stock, cls: top && view.canDraw?.stock ? 'grab' : '', label: top ? `Stock, ${hand.stock.length} cards. Draw one.` : null,
+        can: top && view.canDraw?.stock, cls: top && view.canDraw?.stock ? 'grab' : '', label: top ? t('stock', { n: hand.stock.length }) : null,
       });
     });
 
     // The pile: face up, each card a little askew.
     hand.pile.forEach((card, k) => {
       const top = k === hand.pile.length - 1;
+      const name = top && cardName(card);
       place.set(card, {
         x: pileX + wobble(card, 1) * 14, y: centerY + wobble(card, 2) * 12, r: wobble(card, 3) * 12,
         z: 100 + k, up: true, can: top && view.canDraw?.pile, cls: top && view.canDraw?.pile ? 'grab' : '',
-        label: top ? `Discard pile, ${cardName(card)}${view.canDraw?.pile ? '. Take it.' : ''}` : null,
+        label: top ? t(view.canDraw?.pile ? 'pile.take' : 'pile', { card: name }) : null,
       });
     });
 
@@ -147,12 +149,14 @@ export class Table {
       for (const spot of row) {
         const mine = spot.card === view.selected;
         const can = view.canThrow?.includes(spot.card);
+        const plain = cardName(spot.card);
+        const name = mine ? t('card.picked', { card: plain }) : plain;
         place.set(spot.card, {
           ...spot, z: 300 + spot.i, up: true,
           y: spot.y - (mine ? m.lift : 0),
           cls: `${spot.cls} mine${mine ? ' sel' : ''}`,
           can, focus: view.manual,
-          label: `${cardName(spot.card)}${mine ? ', picked up' : ''}${view.manual ? '. Arrow keys move it.' : ''}`,
+          label: view.manual ? t('card.arrows', { card: name }) : name,
         });
       }
 

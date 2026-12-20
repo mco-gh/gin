@@ -6,6 +6,11 @@ const CACHE = "gin-v2";
 const PRECACHE = [
   "./",
   "./app.js",
+  "./i18n.js",
+  "./languages/en.js",
+  "./languages/fr.js",
+  "./languages/es.js",
+  "./languages/de.js",
   "./bot.js",
   "./table.js",
   "./gin.js",
