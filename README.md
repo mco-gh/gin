@@ -32,8 +32,8 @@ from the SVG sources by `bash build/icons/render.sh` (needs Google Chrome).
 
 Two browsers usually connect directly, with help from a public STUN server. When they
 can't (mobile data, strict routers, browsers that block local connections), a TURN
-relay carries the traffic. `ice.js` fetches short-lived relay credentials from
-`/api/turn`, a Netlify Function in the mco.dev repo that asks Cloudflare for them;
+relay run by [Metered](https://www.metered.ca/) carries the traffic. `ice.js` fetches
+its credentials from `/api/turn`, a Netlify Function in the mco.dev repo;
 if that isn't available it falls back to STUN only. If no route forms within 20
 seconds, the app says so instead of waiting forever.
 
