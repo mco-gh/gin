@@ -14,11 +14,11 @@ It is a static app with no build step: open `index.html` from any web server. Th
 
 Both browsers keep an identical copy of the match. The host shuffles (with `crypto.getRandomValues`) and sends each new hand; every action is sent to the other browser, which checks it against its own copy before applying it, and asks for a fresh copy if they ever disagree. The page only ever shows you your own cards, but because both browsers hold the deck it is a game for friends, not strangers.
 
-This repo is mounted in [mco-gh/mco.dev](https://github.com/mco-gh/mco.dev) as a git submodule at `static/gin`. After pushing a change here, update the submodule pointer there to publish it:
+This repo is mounted in [mco-gh/mco.dev](https://github.com/mco-gh/mco.dev) as a git submodule at `apps/gin`. After pushing a change here, update the submodule pointer there to publish it:
 
 ```bash
 cd mco.dev
-git submodule update --remote static/gin
+git submodule update --remote apps/gin
 git commit -am "Update gin"
 git push
 ```
