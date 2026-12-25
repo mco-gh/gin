@@ -60,9 +60,11 @@ const takeFromPile = (page, card) => button(page, `Discard pile, ${name(card)}. 
 
 /** Tap a card to pick it up, then throw it. The app ignores taps for a moment after a draw. */
 async function throwCard(page, card) {
+  const pickedUp = button(page, `${name(card)}, picked up`);
   await expect(async () => {
-    await page.getByRole('button', { name: name(card), exact: true }).click({ timeout: 1000 });
-    await expect(button(page, `${name(card)}, picked up`)).toBeVisible({ timeout: 500 });
+    // On a busy computer the last tap may only show now, and a second one would throw the card.
+    if (!await pickedUp.isVisible()) await page.getByRole('button', { name: name(card), exact: true }).click({ timeout: 1000 });
+    await expect(pickedUp).toBeVisible({ timeout: 500 });
   }).toPass();
   await page.getByRole('button', { name: 'Discard', exact: true }).click();
 }
